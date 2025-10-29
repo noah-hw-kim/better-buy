@@ -6,11 +6,14 @@ import com.orrijoa.BetterBuy.models.Comparison;
 import com.orrijoa.BetterBuy.models.Item;
 import com.orrijoa.BetterBuy.models.UnitList;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 // import springfox.documentation.annotations.ApiIgnore;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
@@ -74,6 +77,12 @@ public class BetterBuyController {
     public ResponseEntity<Comparison> getBestValue(@PathVariable String[] itemIdList) {
         return new ResponseEntity<Comparison>(betterBuyService.getBestValue(itemIdList), HttpStatus.OK);
     }
+    
+    @Bean
+    CommandLineRunner showMongo(org.springframework.core.env.Environment env, MongoTemplate tpl) {
+    return args -> System.out.println(">> URI=" + env.getProperty("spring.data.mongodb.uri")
+        + " DB=" + tpl.getDb().getName());
+    }
 
 
     /*
@@ -82,8 +91,6 @@ public class BetterBuyController {
 
     // used for swagger api to test CRUD methods on backend
     // @ApiIgnore
-    // @RequestMapping(value = "/")
-    // public void redirect(HttpServletResponse response) throws IOException {
-    //     response.sendRedirect("/swagger-ui/");
-    // }
+    @GetMapping("/")
+    public String home() { return "BetterBuy API is up 🚀"; }
 }

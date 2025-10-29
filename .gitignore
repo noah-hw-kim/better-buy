@@ -1,0 +1,38 @@
+# OS
+.DS_Store
+
+# Java / Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Logs
+**/*.log
+hs_err_pid*.log
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# Node / Frontend
+**/node_modules/
+**/dist/
+**/build/
+**/coverage/
+
+# Env files
+.env
+*.env
+
+HELP.md
