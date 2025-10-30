@@ -1,0 +1,15 @@
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+
+  api:
+    build: ./Backend
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - MONGO_DATABASE=${MONGO_DATABASE}
+    ports:
+      - "8081:8081"
+    depends_on:
+      - mongo

@@ -1,14 +1,21 @@
-# Use an OpenJDK base image
-FROM openjdk:17-jdk-slim
-
-# Set the working directory in the container
+# ---------- Build stage ----------
+FROM maven:3.9.9-eclipse-temurin-21 AS build
 WORKDIR /app
+COPY pom.xml .
+COPY src ./src
+# Build a fat jar without running tests
+RUN mvn -q -DskipTests package
 
-# Copy the packaged jar file into the container
-COPY target/backend-0.0.1-SNAPSHOT.jar /app/backend.jar
+# ---------- Runtime stage ----------
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+# Copy the built jar (wildcard avoids hardcoding jar name)
+COPY --from=build /app/target/*.jar app.jar
 
-# Expose the port the app runs on
+# Your app listens on 8081 (per application.yml)
 EXPOSE 8081
 
-# Run the jar file
-ENTRYPOINT ["java", "-jar", "backend.jar"]
+# Let Spring read env vars like MONGODB_URI
+ENV JAVA_OPTS=""
+
+CMD ["sh","-c","java $JAVA_OPTS -jar app.jar"]
