@@ -19,7 +19,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("api/better-buy")
-@CrossOrigin
 public class BetterBuyController {
 
     @Autowired
@@ -77,13 +76,6 @@ public class BetterBuyController {
     public ResponseEntity<Comparison> getBestValue(@PathVariable String[] itemIdList) {
         return new ResponseEntity<Comparison>(betterBuyService.getBestValue(itemIdList), HttpStatus.OK);
     }
-    
-    @Bean
-    CommandLineRunner showMongo(org.springframework.core.env.Environment env, MongoTemplate tpl) {
-    return args -> System.out.println(">> URI=" + env.getProperty("spring.data.mongodb.uri")
-        + " DB=" + tpl.getDb().getName());
-    }
-
 
     /*
      * Backend Test Methods -----------------------------------------------------------------------------------------------
