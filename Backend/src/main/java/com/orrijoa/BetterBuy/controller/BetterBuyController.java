@@ -6,15 +6,10 @@ import com.orrijoa.BetterBuy.models.Comparison;
 import com.orrijoa.BetterBuy.models.Item;
 import com.orrijoa.BetterBuy.models.UnitList;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.context.annotation.Bean;
-import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-// import springfox.documentation.annotations.ApiIgnore;
-import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
+import jakarta.validation.Valid;
 import java.util.List;
 
 @RestController
@@ -31,7 +26,7 @@ public class BetterBuyController {
 
     // add new items in mongoDB
     @PostMapping("/items")
-    public ResponseEntity<List<Item>> createItems(@RequestBody List<Item> items) {
+    public ResponseEntity<List<Item>> createItems(@RequestBody List<@Valid Item> items) {
         return new ResponseEntity<List<Item>>(betterBuyService.createItems(items), HttpStatus.CREATED);
     }
 
@@ -39,12 +34,6 @@ public class BetterBuyController {
     @DeleteMapping("/item/{itemId}")
     public void deleteItem(@PathVariable String itemId) {
         betterBuyService.deleteItem(itemId);
-    }
-
-    // delete all items in mongoDB
-    @DeleteMapping("/items")
-    public void deleteItems() {
-        betterBuyService.deleteAllItems();
     }
 
     // get all items in mongoDB
@@ -81,8 +70,7 @@ public class BetterBuyController {
      * Backend Test Methods -----------------------------------------------------------------------------------------------
      * */
 
-    // used for swagger api to test CRUD methods on backend
-    // @ApiIgnore
+    // health check
     @GetMapping("/")
     public String home() { return "BetterBuy API is up 🚀"; }
 }

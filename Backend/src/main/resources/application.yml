@@ -4,7 +4,10 @@ cors:
 spring:
   data:
     mongodb:
-      uri: ${MONGODB_URI}
-      database: ${MONGO_DATABASE}
+      uri: ${MONGODB_URI:mongodb://localhost:27017}
+      database: ${MONGO_DATABASE:betterbuy}
+  mvc:
+    problemdetails:
+      enabled: true   # errors are returned as RFC 7807 JSON
 server:
   port: ${PORT:8081}
