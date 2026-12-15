@@ -6,15 +6,10 @@ import com.orrijoa.BetterBuy.models.Comparison;
 import com.orrijoa.BetterBuy.models.Item;
 import com.orrijoa.BetterBuy.models.UnitList;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.context.annotation.Bean;
-import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-// import springfox.documentation.annotations.ApiIgnore;
 import jakarta.validation.Valid;
-import java.io.IOException;
 import java.util.List;
 
 @RestController
@@ -75,8 +70,7 @@ public class BetterBuyController {
      * Backend Test Methods -----------------------------------------------------------------------------------------------
      * */
 
-    // used for swagger api to test CRUD methods on backend
-    // @ApiIgnore
+    // health check
     @GetMapping("/")
     public String home() { return "BetterBuy API is up 🚀"; }
 }
