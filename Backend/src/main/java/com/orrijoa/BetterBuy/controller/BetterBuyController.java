@@ -41,12 +41,6 @@ public class BetterBuyController {
         betterBuyService.deleteItem(itemId);
     }
 
-    // delete all items in mongoDB
-    @DeleteMapping("/items")
-    public void deleteItems() {
-        betterBuyService.deleteAllItems();
-    }
-
     // get all items in mongoDB
     @GetMapping("/all-items")
     public ResponseEntity<List<Item>> getAllItems() {

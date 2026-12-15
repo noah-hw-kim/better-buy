@@ -373,11 +373,6 @@ async function deleteRecord(itemId) {
     await fetch(`http://localhost:8081/api/better-buy/item/${itemId}`, { method: "DELETE" });
 }
 
-// Delete all items in the backend repository
-async function deleteAllRecords() {
-    await fetch(`http://localhost:8081/api/better-buy/items`, { method: "DELETE" });
-}
-
 
 /**
  * UTILITY ---------------------------------------------------------------------------------------------------------------
@@ -443,16 +438,9 @@ function genSearchHeader() {
     let thStore = genElement("th", "store");
     let thCategory = genElement("th", "category");
     let thPricePerBaseUnit = genElement("th", "unit price");
-    let thClearBtn = genElement("button", "Clear");
-    thClearBtn.id = "clear-button";
+    let thDelete = genElement("th", ""); // column for each row's delete button
 
-    // add even to the clear button that delete all items in db
-    thClearBtn.addEventListener("click", () => {
-        deleteAllRecords();
-        genSearchTable();
-    })
-
-    tr.append(thName, thAmount, thPrice, thUnit, thBrand, thStore, thCategory, thPricePerBaseUnit, thClearBtn)
+    tr.append(thName, thAmount, thPrice, thUnit, thBrand, thStore, thCategory, thPricePerBaseUnit, thDelete)
     tr.id = "item-table-header";
     return tr;
 }

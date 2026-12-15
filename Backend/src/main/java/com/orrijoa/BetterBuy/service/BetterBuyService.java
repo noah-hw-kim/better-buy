@@ -118,9 +118,4 @@ public class BetterBuyService {
     public void deleteItem(String itemId) {
         itemRepo.deleteById(itemId);
     }
-
-    // remove all items from the ItemRepository
-    public void deleteAllItems() {
-        itemRepo.deleteAll();
-    }
 }
