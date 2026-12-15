@@ -192,6 +192,9 @@ MONGO_CLUSTER="[Cluster_Name]"
 2. Click search icon.<br><img src="https://github.com/noah-hw-kim/better-buy/blob/main/Image/Search.png" alt="Search">
 3. See search result displayed.<br><img src="https://github.com/noah-hw-kim/better-buy/blob/main/Image/Search_result.png" alt="Search_result">
 
+### Run the tests
+`make test` (or `cd Backend && mvn verify`) runs the unit tests and the integration tests. The integration tests start a real MongoDB with Testcontainers, so Docker must be running. Search (`GET /items/{text}`) uses MongoDB Atlas Search, which plain MongoDB doesn't support, so the integration tests don't cover it.
+
 
 <!-- Use this space to show useful examples of how a project can be used. Additional screenshots, code examples and demos work well in this space. You may also link to more resources.
 

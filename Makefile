@@ -5,7 +5,7 @@ run-backend:
 	cd Backend && mvn spring-boot:run
 
 test:
-	cd Backend && mvn -q -DskipITs=true verify
+	cd Backend && mvn -q verify
 
 # Simple static hosting for Frontend without extra tooling
 # Requires Python 3 installed
