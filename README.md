@@ -16,6 +16,7 @@
 *** for contributors-url, forks-url, etc. This is an optional, concise syntax you may use.
 *** https://www.markdownguide.org/basic-syntax/#reference-style-links
 -->
+[![CI](https://github.com/noah-hw-kim/better-buy/actions/workflows/ci.yml/badge.svg)](https://github.com/noah-hw-kim/better-buy/actions/workflows/ci.yml)
 [![Contributors][contributors-shield]][contributors-url]
 [![Forks][forks-shield]][forks-url]
 [![Stargazers][stars-shield]][stars-url]
