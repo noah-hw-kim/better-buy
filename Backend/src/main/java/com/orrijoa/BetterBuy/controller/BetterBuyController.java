@@ -13,7 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 // import springfox.documentation.annotations.ApiIgnore;
-import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.io.IOException;
 import java.util.List;
 
@@ -31,7 +31,7 @@ public class BetterBuyController {
 
     // add new items in mongoDB
     @PostMapping("/items")
-    public ResponseEntity<List<Item>> createItems(@RequestBody List<Item> items) {
+    public ResponseEntity<List<Item>> createItems(@RequestBody List<@Valid Item> items) {
         return new ResponseEntity<List<Item>>(betterBuyService.createItems(items), HttpStatus.CREATED);
     }
 

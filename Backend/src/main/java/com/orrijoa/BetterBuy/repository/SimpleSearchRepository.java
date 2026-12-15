@@ -36,7 +36,7 @@ public class SimpleSearchRepository implements SearchRepository {
                 new Document("query", text)
                     .append("path", Arrays.asList("name", "brand", "store", "category"))
             )),
-            new Document("$sort", new Document("pricePerBaseAmount", 1))
+            new Document("$sort", new Document("pricePerBaseUnit", 1))
         );
 
         List<Item> items = new ArrayList<>();

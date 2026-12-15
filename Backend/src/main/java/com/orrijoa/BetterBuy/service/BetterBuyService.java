@@ -5,7 +5,9 @@ import com.orrijoa.BetterBuy.repository.ItemRepository;
 import com.orrijoa.BetterBuy.repository.SearchRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -39,7 +41,7 @@ public class BetterBuyService {
 
     // return all records from ItemRepository
     public List<Item> getAllItems() {
-        return itemRepo.findAll(Sort.by(Sort.Direction.ASC, "category").and(Sort.by(Sort.Direction.ASC, "pricePerBaseAmount")));
+        return itemRepo.findAll(Sort.by(Sort.Direction.ASC, "category").and(Sort.by(Sort.Direction.ASC, "pricePerBaseUnit")));
     }
 
 
@@ -52,8 +54,10 @@ public class BetterBuyService {
         List<Item> itemList = new ArrayList<>();
 
         for (Item i : items) {
+            if (unitToBaseMap.getBaseAmount(i.getUnit()) == null) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown unit: " + i.getUnit());
+            }
             Item saveItem = Item.builder()
-//                    .id(i.hashCode())   // use item's hashcode as id to prevent duplicates
                     .unit(i.getUnit())
                     .price(i.getPrice())
                     .amount(i.getAmount())
@@ -98,8 +102,9 @@ public class BetterBuyService {
     // creates a comparison obj using itemIds
     public Comparison getBestValue(String[] itemIdList) {
         List<Item> itemList = new ArrayList<>();
-        for (int i = 0; i < itemIdList.length; i++) {
-            itemList.add(itemRepo.findItemById(itemIdList[i]));
+        for (String itemId : itemIdList) {
+            itemList.add(itemRepo.findById(itemId).orElseThrow(
+                    () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Item not found: " + itemId)));
         }
         return new Comparison(itemList);
     }
